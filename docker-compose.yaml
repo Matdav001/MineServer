@@ -1,0 +1,26 @@
+services:
+  mc:
+    entrypoint: ["/bin/bash", "/start.sh"]
+    restart: unless-stopped
+    image: itzg/minecraft-server:latest
+    tty: true
+    stdin_open: true
+    ports:
+      - "25565:25565"
+    environment:
+      ICON: "/data/icon.png"
+      EULA: "TRUE"
+      TYPE: "SPIGOT"
+      MEMORY: "8G"
+      MAX_PLAYERS: "50"
+      MOTD: "\u00A75A lightweight, relaxing Minecraft %VERSION% experience\nPerfect for unwinding between classes"
+      ONLINE_MODE: "false"
+      USE_MEOWICE_FLAGS: "true"
+      TZ: "America/Sao_Paulo"
+      DIFFICULTY: "3"
+      FORCE_GAMEMODE: "true"
+      SPIGET_RESOURCES: 19362
+    volumes:
+      - ./start.sh:/start.sh
+      - ./data:/data
+      - ./icon.png:/data/icon.png
